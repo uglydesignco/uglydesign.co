@@ -77,7 +77,7 @@ ${rows([['Plan', d.plan], ['Signed', d.signedAtLocal], ['Signed by', d.title ? `
 <h2 style="margin:6px 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:22px;color:${C.ink};">What happens next</h2>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px;">${steps}</table>
 ${p(`Questions in the meantime? Just reply to this email. It comes straight to me.`)}
-<p style="margin:18px 0 0;">Glad you're here,<br><strong>Eric Wendt</strong><br><span style="color:${C.muted};">ugly design co.</span></p>
+<p style="margin:18px 0 0;">Glad you're here,<br><img src="${SITE}/assets/signature.png" width="170" alt="Eric Wendt" style="display:block;width:170px;height:auto;border:0;margin:10px 0 4px;"><strong>Eric Wendt</strong><br><span style="color:${C.muted};">ugly design co.</span></p>
 ${pen('the name is the joke. the work isn’t.')}`
   });
 }
