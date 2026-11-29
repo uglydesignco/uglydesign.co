@@ -24,10 +24,10 @@ const NEXT = {
 };
 
 function shell({ preheader, body }) {
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>ugly design co.</title></head>
-<body style="margin:0;padding:0;background:${C.paper};">
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"><title>ugly design co.</title><style>:root{color-scheme:light only;supported-color-schemes:light only}</style></head>
+<body bgcolor="${C.paper}" style="margin:0;padding:0;background:${C.paper};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.paper};"><tr><td align="center" style="padding:32px 14px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.paper}" style="background:${C.paper};"><tr><td align="center" bgcolor="${C.paper}" style="padding:32px 14px;background:${C.paper};">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;">
 <tr><td style="padding:0 0 22px;">
   <table role="presentation" cellpadding="0" cellspacing="0"><tr>
@@ -35,8 +35,20 @@ function shell({ preheader, body }) {
     <td style="font-family:Georgia,'Times New Roman',serif;font-weight:bold;font-size:20px;color:${C.ink};">ugly design co.</td>
   </tr></table>
 </td></tr>
-<tr><td style="background:#ffffff;border:2px solid ${C.ink};box-shadow:8px 8px 0 ${C.red};padding:34px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:${C.ink};">
+<tr><td>
+<!-- card with a solid red offset shadow built from table cells, so it survives Outlook and Gmail -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr>
+<td bgcolor="#ffffff" style="background:#ffffff;border:2px solid ${C.ink};padding:34px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:${C.ink};">
 ${body}
+</td>
+<td width="8" valign="top" bgcolor="${C.red}" style="width:8px;background:${C.red};"><table role="presentation" width="8" cellpadding="0" cellspacing="0"><tr><td height="8" bgcolor="${C.paper}" style="height:8px;line-height:8px;font-size:0;background:${C.paper};">&nbsp;</td></tr></table></td>
+</tr>
+<tr>
+<td height="8" bgcolor="${C.red}" style="height:8px;line-height:8px;font-size:0;background:${C.red};"><table role="presentation" width="8" cellpadding="0" cellspacing="0" align="left"><tr><td width="8" height="8" bgcolor="${C.paper}" style="width:8px;height:8px;line-height:8px;font-size:0;background:${C.paper};">&nbsp;</td></tr></table></td>
+<td width="8" height="8" bgcolor="${C.red}" style="width:8px;height:8px;line-height:8px;font-size:0;background:${C.red};">&nbsp;</td>
+</tr>
+</table>
 </td></tr>
 <tr><td style="padding:26px 4px 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:${C.muted};">
   ugly design co. &middot; Council Bluffs, Iowa<br>
@@ -49,6 +61,7 @@ const kicker = t => `<div style="display:inline-block;border:2px solid ${C.ink};
 const h1 = t => `<h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:34px;line-height:1.08;font-weight:bold;color:${C.ink};">${t}</h1>`;
 const p = t => `<p style="margin:0 0 14px;">${t}</p>`;
 const rows = pairs => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:8px 0 20px;border-top:2px solid ${C.line};">${pairs.filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:9px 12px 9px 0;border-bottom:1px solid ${C.line};font-size:12px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;color:${C.muted};white-space:nowrap;vertical-align:top;">${esc(k)}</td><td style="padding:9px 0;border-bottom:1px solid ${C.line};font-weight:bold;">${esc(v)}</td></tr>`).join('')}</table>`;
+const button = (href, label) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 8px;"><tr><td bgcolor="${C.ink}" style="background:${C.ink};border:2px solid ${C.ink};"><a href="${href}" target="_blank" style="display:inline-block;padding:13px 24px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:${C.paper};text-decoration:none;">${esc(label)} &rarr;</a></td><td width="5" valign="bottom" bgcolor="${C.red}" style="width:5px;background:${C.red};font-size:0;">&nbsp;</td></tr></table>`;
 const pen = t => `<div style="font-family:'Comic Sans MS','Bradley Hand',cursive;color:${C.red};font-size:22px;margin-top:6px;">${esc(t)}</div>`;
 
 function clientEmail(d) {
@@ -70,16 +83,19 @@ ${pen('the name is the joke. the work isn’t.')}`
 }
 
 function notifyEmail(d) {
-  const todo = d.plan === 'Own it'
-    ? 'Send the $750 build invoice in Square (item: Own It Website Build). Start the Own It subscription at launch.'
-    : 'Start the Done For You subscription in Square and send the card-on-file request.';
+  const own = d.plan === 'Own it';
+  const todo = own
+    ? 'Send the $750 build invoice in Square (item: Own It Website Build). Start the Own It subscription the day the site launches.'
+    : 'Start their Done For You subscription in Square. Square sends them the card-on-file request.';
   return shell({
-    preheader: `${d.business} signed the ${d.plan} agreement.`,
-    body: `${kicker('New signature')}
-${h1(`${esc(d.business)} signed.`)}
-${p(`${esc(d.name)} just signed the <strong>${esc(d.plan)}</strong> agreement. The signed PDF is attached, and they've been sent a copy with a welcome note.`)}
+    preheader: `${d.business} signed the ${d.plan} agreement. Your move in Square.`,
+    body: `${kicker('New client')}
+${h1(`${esc(d.business)}<br>just&nbsp;signed.`)}
+${p(`<strong>${esc(d.name)}</strong> signed the <strong>${esc(d.plan)}</strong> agreement. They've got their welcome email and signed copy. Yours is attached.`)}
 ${rows([['Business', d.business], ['Signer', d.title ? `${d.name}, ${d.title}` : d.name], ['Email', d.email], ['Phone', d.phone], ['Plan', d.plan], ['Signed', d.signedAtLocal]])}
-<div style="background:${C.paper};border-left:4px solid ${C.red};padding:12px 14px;margin:0 0 4px;"><strong>Your move:</strong> ${esc(todo)}</div>`
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px;"><tr><td bgcolor="${C.paper}" style="background:${C.paper};border-left:4px solid ${C.red};padding:12px 14px;"><strong>Your move:</strong> ${esc(todo)}</td></tr></table>
+${button(own ? 'https://app.squareup.com/dashboard/invoices' : 'https://app.squareup.com/dashboard/subscriptions-list', own ? 'Send the invoice' : 'Start the subscription')}
+${pen('another one. go make it ugly.')}`
   });
 }
 
