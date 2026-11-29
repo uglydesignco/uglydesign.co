@@ -96,7 +96,7 @@ input:focus{outline:none;border-color:var(--red);box-shadow:4px 4px 0 var(--red)
 .done .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}
 
 .countersign{display:flex;gap:18px;align-items:end;flex-wrap:wrap;margin-top:8px;padding-top:18px;border-top:2px solid var(--line)}
-.countersign .sig{font-family:var(--pen);font-size:40px;color:var(--ink);line-height:1;border-bottom:2px solid var(--ink);padding:0 18px 4px 4px}
+.countersign .sig{display:block;width:220px;max-width:70vw;height:auto;border-bottom:2px solid var(--ink);padding:0 12px 6px 0;margin-bottom:6px}
 .countersign small{display:block;color:var(--muted);font-size:14px}
 
 footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
@@ -135,7 +135,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
     <div class="card" id="termsBody" hidden>
       <div class="terms" id="terms"></div>
       <div class="countersign">
-        <div><div class="sig">Eric Wendt</div><small>Eric Wendt, Owner, ugly design co.</small></div>
+        <div><img class="sig" src="/assets/signature.svg" alt="Eric Wendt's signature"><small>Eric Wendt, Owner, ugly design co.</small></div>
       </div>
     </div>
 
@@ -258,6 +258,7 @@ function sigImage(){
 }
 
 function logoPNG(){return new Promise(res=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=360;const g=c.getContext('2d');g.drawImage(i,0,0,360,360);res(c.toDataURL('image/png'))};i.onerror=()=>res(null);i.src='/favicon.svg'})}
+function sigPNG(){return new Promise(res=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);res({url:c.toDataURL('image/png'),r:i.naturalWidth/i.naturalHeight})};i.onerror=()=>res(null);i.src='/assets/signature.png'})}
 
 async function buildPDF(f,sig,signedAt){
  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'pt',format:'letter'});
@@ -289,7 +290,7 @@ async function buildPDF(f,sig,signedAt){
  doc.text(`Signed electronically ${signedAt.toLocaleString('en-US',{dateStyle:'long',timeStyle:'short'})}`,M,top+sh+56);
  doc.text(`${f.email}${f.phone?' · '+f.phone:''}`,M,top+sh+68);
  // ugly design co.
- doc.setFont('times','italic');doc.setFontSize(26);doc.setTextColor(...ink);doc.text('Eric Wendt',cx,top+sh-8);
+ const es=await sigPNG();doc.setTextColor(...ink);if(es){doc.addImage(es.url,'PNG',cx,top,Math.min(colW,sh*es.r),sh)}else{doc.setFont('times','italic');doc.setFontSize(26);doc.text('Eric Wendt',cx,top+sh-8)}
  doc.line(cx,top+sh+4,cx+colW,top+sh+4);
  doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('Eric Wendt',cx,top+sh+18);
  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...muted);doc.text('Owner, ugly design co.',cx,top+sh+31);
