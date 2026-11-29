@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Agreement | ugly design co.</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Archivo:wght@400;500;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<style>
+:root{--paper:#f4f1ea;--paper-2:#ebe6db;--ink:#202728;--muted:#5b574f;--red:#e1251b;--line:#d8d2c4;
+--serif:"Fraunces",Georgia,serif;--sans:"Archivo",system-ui,sans-serif;--pen:"Caveat",cursive}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p,li{text-wrap:pretty}
+a{color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(5vw,18px)}
+.pen{font-family:var(--pen);color:var(--red);font-weight:700;line-height:1}
+.kicker{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);padding:4px 10px;background:var(--paper)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+header{border-bottom:2px solid var(--ink);background:var(--paper)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif);font-weight:800;font-size:20px}
+.brand img{width:54px;height:54px;border-radius:50%;background:var(--paper);box-shadow:4px 4px 0 var(--red);transform:rotate(-7deg)}
+
+.intro{padding:clamp(40px,7vw,80px) 0 28px}
+.intro h1{font-size:clamp(40px,7vw,72px);margin:16px 0 18px}
+.intro p{color:var(--muted);font-size:18px;margin:0;max-width:36em}
+
+.card{background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:clamp(22px,4vw,40px);margin:28px 0}
+.card.red{box-shadow:8px 8px 0 var(--red)}
+.card h2{font-size:clamp(26px,3.4vw,34px);margin-bottom:6px}
+.card > p.sub{color:var(--muted);margin:0 0 22px}
+
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{position:relative;display:block;border:2px solid var(--ink);padding:18px 18px 16px;cursor:pointer;background:var(--paper)}
+.opt input{position:absolute;opacity:0}
+.opt b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.opt span{display:block;font-family:var(--serif);font-weight:800;font-size:30px;line-height:1.1;margin-top:4px}
+.opt small{color:var(--muted);font-size:14px}
+.opt:has(input:checked){background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 var(--red)}
+.opt:has(input:checked) small{color:#cfc9bc}
+.opt:has(input:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+@media(max-width:560px){.plans{grid-template-columns:1fr}}
+
+.summary{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:0;font-size:16px}
+.summary dt{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.summary dd{margin:0;font-weight:600}
+
+.terms{counter-reset:sec}
+.terms section{padding:20px 0;border-top:2px solid var(--line)}
+.terms section:first-child{border-top:0;padding-top:4px}
+.terms h3{font-size:22px;margin-bottom:10px;display:flex;gap:12px;align-items:baseline}
+.terms h3::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);font-family:var(--sans);font-size:13px;font-weight:800;color:var(--red)}
+.terms p{margin:0 0 10px;color:#33393a}
+.terms ul{margin:0 0 10px;padding-left:1.2em;color:#33393a}
+.terms li{margin-bottom:4px}
+
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form label{display:grid;gap:6px;font-weight:700;font-size:14px}
+form .full{grid-column:1/-1}
+input[type=text],input[type=email],input[type=tel]{font:16px var(--sans);padding:12px 14px;border:2px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);min-height:50px;width:100%;-webkit-appearance:none;appearance:none}
+input:focus{outline:none;border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+
+.padwrap{grid-column:1/-1;display:grid;gap:6px}
+.padwrap > span{font-weight:700;font-size:14px}
+.pad{position:relative;border:2px solid var(--ink);background:var(--paper);height:180px;touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.pad .line{position:absolute;left:24px;right:24px;bottom:44px;border-bottom:2px dashed var(--line);pointer-events:none}
+.pad .x{position:absolute;left:24px;bottom:48px;font-family:var(--pen);font-size:30px;color:var(--red);pointer-events:none}
+.pad .hint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:13px;color:var(--muted);pointer-events:none}
+.pad.signed .hint{display:none}
+.padbar{display:flex;justify-content:flex-end}
+.link{background:none;border:0;font:700 14px var(--sans);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer;padding:4px 0;color:var(--ink)}
+
+.check{grid-column:1/-1;display:flex!important;grid-template-columns:none;align-items:flex-start;gap:12px;font-weight:500!important;font-size:15px!important}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:54px;padding:0 28px;font:700 17px var(--sans);text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 var(--red);transition:transform .15s,box-shadow .15s;cursor:pointer;border-radius:0}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--red)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none}
+.err{grid-column:1/-1;color:var(--red);font-weight:700;margin:0;min-height:1.4em}
+
+.done{display:none;text-align:left}
+.done h2{font-size:clamp(34px,5vw,52px);margin:10px 0 14px}
+.done p{color:var(--muted);font-size:18px;max-width:32em}
+.done .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}
+
+.countersign{display:flex;gap:18px;align-items:end;flex-wrap:wrap;margin-top:8px;padding-top:18px;border-top:2px solid var(--line)}
+.countersign .sig{font-family:var(--pen);font-size:40px;color:var(--ink);line-height:1;border-bottom:2px solid var(--ink);padding:0 18px 4px 4px}
+.countersign small{display:block;color:var(--muted);font-size:14px}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" target="_blank" rel="noopener"><img src="/favicon.svg" alt=""><span>ugly design co.</span></a>
+    <span class="pen" style="font-size:28px;transform:rotate(-4deg)">sign here.</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <span class="kicker">Client agreement</span>
+    <h1>The fine print, minus the fog.</h1>
+    <p id="introText">This is what we're agreeing to, in plain English. Read it, sign at the bottom, and you'll get a signed PDF copy for your records.</p>
+  </div>
+
+  <div id="flow">
+    <div class="card" id="planCard">
+      <h2>Your plan</h2>
+      <p class="sub">Pick the plan we talked about. The agreement updates to match.</p>
+      <div class="plans" role="radiogroup" aria-label="Plan">
+        <label class="opt"><input type="radio" name="planPick" value="done"><b>Done for you</b><span>$199/month</span><small>$0 upfront. 12-month minimum.</small></label>
+        <label class="opt"><input type="radio" name="planPick" value="own"><b>Own it</b><span>$750</span><small>Then $29/month.</small></label>
+      </div>
+    </div>
+
+    <div class="card" id="termsCard" hidden>
+      <dl class="summary" id="summary"></dl>
+    </div>
+
+    <div class="card" id="termsBody" hidden>
+      <div class="terms" id="terms"></div>
+      <div class="countersign">
+        <div><div class="sig">Eric Wendt</div><small>Eric Wendt, Owner, ugly design co.</small></div>
+      </div>
+    </div>
+
+    <div class="card red" id="signCard" hidden>
+      <h2>Sign it</h2>
+      <p class="sub">Your typed name and drawn signature both count as your signature.</p>
+      <form name="Client Agreement" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" id="form" novalidate>
+        <input type="hidden" name="form-name" value="Client Agreement">
+        <p class="sr"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="plan">
+        <input type="hidden" name="agreement_date">
+        <input type="hidden" name="signed_at">
+        <input type="file" name="signed_agreement" accept="application/pdf" hidden>
+        <label>Your full name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Your title<input type="text" name="title" placeholder="Owner" autocomplete="organization-title"></label>
+        <label class="full">Business legal name<input type="text" name="business" autocomplete="organization" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        <div class="padwrap">
+          <span id="padLabel">Signature</span>
+          <div class="pad" id="pad" aria-labelledby="padLabel"><div class="line"></div><div class="x">x</div><div class="hint">Draw your signature with your finger or mouse</div><canvas id="canvas"></canvas></div>
+          <div class="padbar"><button type="button" class="link" id="clear">Clear signature</button></div>
+        </div>
+        <label class="check"><input type="checkbox" name="consent" value="yes" required><span>I've read this agreement, I'm authorized to sign for the business above, and I agree to sign it electronically.</span></label>
+        <p class="err" id="err" role="alert"></p>
+        <div class="full"><button class="btn" type="submit" id="submit">Sign agreement</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card red done" id="done" role="status">
+    <span class="kicker">Signed</span>
+    <h2>That's official. Let's build something&nbsp;ugly.</h2>
+    <p>Your signed copy is downloading now, and it's on its way to your inbox too. Next up: I'll send your first invoice or subscription link through Square, and we'll set up a kickoff.</p>
+    <div class="row"><button class="btn" type="button" id="again">Download my copy</button><a class="btn ghost" href="/">Back to uglydesign.co</a></div>
+  </div>
+</main>
+
+<footer><div class="wrap">Questions before you sign? Call <a href="tel:+14025770670">(402) 577-0670</a> or email <a href="mailto:eric@uglydesign.co">eric@uglydesign.co</a>.</div></footer>
+
+<script>
+(()=>{
+const PLANS={
+ done:{name:'Done for you',price:'$199 per month',upfront:'$0',term:'12-month minimum, then month to month',billing:'Automatic monthly charge through Square'},
+ own:{name:'Own it',price:'$750 build, then $29 per month',upfront:'$750',term:'Month to month after launch',billing:'$750 invoice through Square, then automatic monthly charge'}
+};
+
+// Each section: h = heading, p = paragraphs or {list:[...]}. Plan-specific text keyed by plan.
+const TERMS=p=>[
+ {h:'Who this is between',p:[
+  'This agreement is between ugly design co., owned and run by Eric Wendt in Council Bluffs, Iowa ("I," "me"), and the business signing below ("you"). It starts on the date you sign.']},
+ {h:'Your plan and what it costs',p: p==='done'?[
+  'You\'re on the Done for you plan: $199 per month, with nothing due upfront.',
+  'Billing starts when I begin building your site. Square charges the card you keep on file on the same day each month.']:[
+  'You\'re on the Own it plan: a one-time $750 build fee, then $29 per month.',
+  'The $750 is due before I start building. The $29 monthly starts the day your site launches, and Square charges the card you keep on file on the same day each month.']},
+ {h:'How long it lasts',p: p==='done'?[
+  'The Done for you plan has a 12-month minimum, counted from your first monthly payment. After 12 months it keeps going month to month until one of us gives 30 days\' notice. Email counts as notice.',
+  'If you cancel before the 12 months are up, the remaining months of the minimum are still due.']:[
+  'The $29 monthly runs month to month until one of us gives 30 days\' notice. Email counts as notice. There is no minimum term.']},
+ {h:'What\'s included',p: p==='done'?[
+  {list:['A custom website designed and built for your business','Hosting','Unlimited updates to your existing site: menus, prices, hours, events, photos, seasonal swaps, and copy changes','A site content editor so you can make quick text and photo changes yourself']},
+  'New pages, new features (like online ordering or booking), and full redesigns aren\'t "updates." I\'ll quote those separately before doing any work.']:[
+  {list:['A custom website designed and built for your business','Hosting, your domain, and keeping everything secure and up to date','A site content editor so you can update text and photos yourself']},
+  'Changes you\'d like me to make after launch, plus new pages, features, or redesigns, are quoted separately before I do any work.']},
+ {h:'Your part',p:[
+  'You provide the content I need (text, photos, logo, menus, logins) and give feedback when I ask for it. You confirm you have the right to use everything you send me.',
+  'If I\'m waiting on you for more than 30 days, the project pauses until you\'re ready.'+(p==='done'?' Monthly billing continues during a pause once the build has started.':'')]},
+ {h:'Who owns what',p:[
+  'Your content is always yours: your text, photos, logo, and brand. Your domain is registered in your business\'s name.',
+  p==='done'?'On the Done for you plan, the site\'s design and code belong to ugly design co. while you\'re on the plan. If you leave after the minimum term, I\'ll hand over your content, help move your domain, and can quote a price to buy the site outright.':'On the Own it plan, the site\'s design and code are yours once the $750 is paid in full. If you ever leave, I\'ll hand over the files and help move your domain.',
+  'I may show your site in my portfolio. Tell me if you\'d rather I didn\'t.']},
+ {h:'Payments',p:[
+  'All payments run through Square. If a payment fails and isn\'t fixed within 15 days, I may take the site offline until it is. Prices won\'t change without 30 days\' written notice.']},
+ {h:'The fine print',p:[
+  'I build every site to work well, but I can\'t guarantee search rankings, traffic, or sales, and I\'m not responsible for outages or changes at third-party services like hosts, domain registrars, or payment processors.',
+  'If something goes wrong, my total responsibility is limited to what you paid me in the 3 months before the problem.',
+  'This agreement is governed by Iowa law. It\'s the whole agreement between us, and any changes have to be in writing. Email counts.']}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keep=s=>{const w=String(s).split(' ');return w.length<3?s:w.slice(0,-1).join(' ')+' '+w[w.length-1]};
+const today=new Date();
+const dateStr=d=>d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+const qs=new URLSearchParams(location.search);
+let plan=null;
+
+function render(){
+ const P=PLANS[plan];
+ $('#summary').innerHTML=[['Plan',P.name],['Price',P.price],['Due upfront',P.upfront],['Term',P.term],['Billing',P.billing],['Date',dateStr(today)]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+ $('#terms').innerHTML=TERMS(plan).map(s=>`<section><h3>${esc(keep(s.h))}</h3>${s.p.map(x=>x.list?`<ul>${x.list.map(i=>`<li>${esc(keep(i))}</li>`).join('')}</ul>`:`<p>${esc(keep(x))}</p>`).join('')}</section>`).join('');
+ ['#termsCard','#termsBody','#signCard'].forEach(s=>$(s).hidden=false);
+ $('#form').elements.plan.value=P.name;
+}
+document.querySelectorAll('input[name=planPick]').forEach(r=>r.addEventListener('change',()=>{plan=r.value;render()}));
+const pre=(qs.get('plan')||'').toLowerCase();
+if(PLANS[pre]){plan=pre;document.querySelector(`input[value=${pre}]`).checked=true;$('#planCard').hidden=true;render()}
+if(qs.get('business'))$('#form').elements.business.value=qs.get('business');
+if(qs.get('name'))$('#form').elements.name.value=qs.get('name');
+if(qs.get('email'))$('#form').elements.email.value=qs.get('email');
+
+// signature pad
+const pad=$('#pad'),cv=$('#canvas'),ctx=cv.getContext('2d');let drawing=false,signed=false,last=null;
+function size(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;const img=signed?cv.toDataURL():null;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=2.6;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#202728';if(img){const i=new Image();i.onload=()=>ctx.drawImage(i,0,0,r.width,r.height);i.src=img}}
+const pt=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);last=pt(e);ctx.beginPath();ctx.arc(last.x,last.y,1.2,0,7);ctx.fillStyle='#202728';ctx.fill()});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pt(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;if(!signed){signed=true;pad.classList.add('signed')}});
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>drawing=false));
+$('#clear').addEventListener('click',()=>{ctx.clearRect(0,0,cv.width,cv.height);signed=false;pad.classList.remove('signed')});
+new ResizeObserver(size).observe(pad);
+
+function sigImage(){
+ // crop to drawn area so the PDF signature sits tight
+ const w=cv.width,h=cv.height,d=ctx.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=0,y1=0;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>10){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ const pad=12,c=document.createElement('canvas');x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w,x1+pad);y1=Math.min(h,y1+pad);
+ c.width=x1-x0;c.height=y1-y0;c.getContext('2d').drawImage(cv,x0,y0,c.width,c.height,0,0,c.width,c.height);
+ return{url:c.toDataURL('image/png'),ratio:c.width/c.height};
+}
+
+function logoPNG(){return new Promise(res=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=360;const g=c.getContext('2d');g.drawImage(i,0,0,360,360);res(c.toDataURL('image/png'))};i.onerror=()=>res(null);i.src='/favicon.svg'})}
+
+async function buildPDF(f,sig,signedAt){
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'pt',format:'letter'});
+ const W=612,M=56,CW=W-M*2,BOTTOM=740;let y=M;
+ const ink=[32,39,40],muted=[91,87,79],red=[225,37,27];
+ const footer=()=>{const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...muted);doc.text(`ugly design co. Client Agreement · ${f.business} · Page ${i} of ${n}`,M,762)}};
+ const need=h=>{if(y+h>BOTTOM){doc.addPage();y=M}};
+ const para=(t,o={})=>{doc.setFont('helvetica',o.bold?'bold':'normal');doc.setFontSize(o.size||10.5);doc.setTextColor(...(o.color||ink));const lines=doc.splitTextToSize(t,o.w||CW);const lh=(o.size||10.5)*1.42;lines.forEach(l=>{need(lh);doc.text(l,o.x||M,y+(o.size||10.5));y+=lh});y+=o.after??6};
+ const logo=await logoPNG();
+ if(logo)doc.addImage(logo,'PNG',W-M-62,M-6,62,62);
+ doc.setFont('times','bold');doc.setFontSize(24);doc.setTextColor(...ink);doc.text('Client Agreement',M,y+22);y+=34;
+ para('ugly design co. · Council Bluffs, Iowa · eric@uglydesign.co · (402) 577-0670',{size:9.5,color:muted,after:16});
+ doc.setDrawColor(...ink);doc.setLineWidth(1.5);doc.line(M,y,W-M,y);y+=16;
+ const P=PLANS[plan];
+ [['Client',f.business],['Plan',P.name],['Price',P.price],['Due upfront',P.upfront],['Term',P.term],['Billing',P.billing],['Agreement date',dateStr(today)]].forEach(([k,v])=>{doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...muted);doc.text(k.toUpperCase(),M,y+9);doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(...ink);const l=doc.splitTextToSize(v,CW-120);doc.text(l,M+120,y+9);y+=Math.max(1,l.length)*15});
+ y+=8;doc.setDrawColor(216,210,196);doc.setLineWidth(1);doc.line(M,y,W-M,y);y+=18;
+ TERMS(plan).forEach((s,i)=>{need(40);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...red);doc.text(String(i+1).padStart(2,'0'),M,y+11);doc.setFont('times','bold');doc.setFontSize(14);doc.setTextColor(...ink);doc.text(s.h,M+22,y+12);y+=22;
+  s.p.forEach(x=>{if(x.list)x.list.forEach(it=>{need(15);doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text('•',M+6,y+10.5);para(it,{x:M+18,w:CW-18,after:2})});else para(x)});y+=6});
+ // signatures
+ need(190);y+=6;doc.setDrawColor(...ink);doc.setLineWidth(1.5);doc.line(M,y,W-M,y);y+=20;
+ doc.setFont('times','bold');doc.setFontSize(14);doc.text('Signatures',M,y+12);y+=30;
+ const colW=(CW-30)/2,cx=M+colW+30,top=y;
+ // client
+ const sh=50,sw=Math.min(colW,sh*sig.ratio);doc.addImage(sig.url,'PNG',M,top,sw,sh);
+ doc.setDrawColor(...ink);doc.setLineWidth(.8);doc.line(M,top+sh+4,M+colW,top+sh+4);
+ doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text(f.name,M,top+sh+18);
+ doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...muted);
+ doc.text(doc.splitTextToSize([f.title,f.business].filter(Boolean).join(', '),colW),M,top+sh+31);
+ doc.text(`Signed electronically ${signedAt.toLocaleString('en-US',{dateStyle:'long',timeStyle:'short'})}`,M,top+sh+56);
+ doc.text(`${f.email}${f.phone?' · '+f.phone:''}`,M,top+sh+68);
+ // ugly design co.
+ doc.setFont('times','italic');doc.setFontSize(26);doc.setTextColor(...ink);doc.text('Eric Wendt',cx,top+sh-8);
+ doc.line(cx,top+sh+4,cx+colW,top+sh+4);
+ doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('Eric Wendt',cx,top+sh+18);
+ doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...muted);doc.text('Owner, ugly design co.',cx,top+sh+31);
+ doc.text(`Dated ${dateStr(signedAt)}`,cx,top+sh+56);
+ y=top+sh+86;
+ para(`Both parties agree this agreement may be signed electronically and that an electronic signature has the same effect as a handwritten one. Signed at ${location.origin}${location.pathname}.`,{size:8.5,color:muted});
+ footer();
+ return doc;
+}
+
+let pdfBlob=null,pdfName='';
+function download(){if(!pdfBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(pdfBlob);a.download=pdfName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('#again').addEventListener('click',download);
+
+const form=$('#form');
+form.addEventListener('submit',async e=>{
+ e.preventDefault();const err=$('#err');err.textContent='';
+ const f=Object.fromEntries(['name','title','business','email','phone'].map(k=>[k,form.elements[k].value.trim()]));
+ if(!plan)return err.textContent='Pick a plan at the top first.';
+ if(!f.name||!f.business)return err.textContent='Add your name and your business\'s legal name.';
+ if(!/^\S+@\S+\.\S+$/.test(f.email))return err.textContent='Add an email so I can send your copy and invoices.';
+ if(!signed)return err.textContent='Draw your signature in the box.';
+ if(!form.elements.consent.checked)return err.textContent='Check the box to agree and sign electronically.';
+ if(!window.jspdf)return err.textContent='The page is still loading. Give it a second and try again.';
+ const btn=$('#submit');btn.disabled=true;btn.textContent='Signing…';
+ try{
+  const signedAt=new Date();
+  const doc=await buildPDF(f,sigImage(),signedAt);
+  pdfBlob=doc.output('blob');
+  const slug=f.business.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'client';
+  pdfName=`ugly-design-co-agreement-${slug}-${signedAt.toISOString().slice(0,10)}.pdf`;
+  form.elements.agreement_date.value=dateStr(today);form.elements.signed_at.value=signedAt.toISOString();
+  const pdf64=doc.output('datauristring').split(',')[1];
+  const r=await fetch('/.netlify/functions/agreement-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...f,plan:PLANS[plan].name,planKey:plan,agreementDate:dateStr(today),signedAt:signedAt.toISOString(),signedAtLocal:signedAt.toLocaleString('en-US',{dateStyle:'long',timeStyle:'short'}),filename:pdfName,pdf:pdf64,bot:form.elements['bot-field'].value})});
+  if(!r.ok)throw new Error(r.status);
+  // archive a copy in Netlify Forms too; emails already went out, so a failure here is not fatal
+  const fd=new FormData(form);fd.delete('signed_agreement');fd.append('signed_agreement',new File([pdfBlob],pdfName,{type:'application/pdf'}));
+  fetch('/',{method:'POST',body:fd}).catch(()=>{});
+  $('#flow').style.display='none';$('.intro').style.display='none';$('#done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
+  download();
+ }catch(x){err.textContent='That didn\'t go through. Try again, or email eric@uglydesign.co.';btn.disabled=false;btn.textContent='Sign agreement'}
+});
+})();
+</script>
+</body>
+</html>
