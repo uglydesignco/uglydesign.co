@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ugly design co. | Web Design &amp; Hosting | Council Bluffs, IA</title>
+<meta name="description" content="ugly design co. is Eric Wendt, a one-person web design studio in Council Bluffs, Iowa. Custom websites, hosting, SEO and unlimited updates. Let's make something ugly together.">
+<meta property="og:title" content="ugly design co.">
+<meta property="og:description" content="Let's make something ugly together. Custom websites, hosting and updates from Council Bluffs, Iowa.">
+<meta property="og:image" content="https://uglydesign.co/assets/og.jpg">
+<meta property="og:url" content="https://uglydesign.co">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Archivo:wght@400;500;600;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: dry, confident, self-aware. The joke is the name; the work is serious.
+IDEA: a clean layout that a fussy art director has already marked up in red pen.
+PICTURE: the giant ugly wordmark with proofreader's marks, then real sites in browser frames.
+COLOUR and TYPE: paper, ink, one red pen. Fraunces display, Archivo text, Caveat for the pen.
+LAYOUT: big type hero, ticker, work grid, services, pricing cards, about, contact.
+*/
+:root{--paper:#f4f1ea;--paper-2:#ebe6db;--ink:#202728;--muted:#5b574f;--red:#e1251b;--line:#d8d2c4;
+--serif:"Fraunces",Georgia,serif;--sans:"Archivo",system-ui,sans-serif;--pen:"Caveat",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:hidden;position:relative;width:100%}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{text-wrap:pretty}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.pen{font-family:var(--pen);color:var(--red);font-weight:700;line-height:1}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:50px;padding:0 26px;border-radius:0;font:700 16px var(--sans);text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:5px 5px 0 var(--red);transition:transform .15s,box-shadow .15s;cursor:pointer}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--red)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--red)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:30;background:rgba(244,241,234,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--serif);font-weight:800;font-size:22px}
+.brand svg{width:48px;height:48px;color:var(--ink);transition:transform .6s cubic-bezier(.3,1.6,.4,1)}
+.brand:hover svg{transform:rotate(-20deg)}
+.links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px}
+.links a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:5px}
+.links .btn{min-height:44px;padding:0 18px;font-size:15px;box-shadow:4px 4px 0 var(--red);margin-left:8px}
+@media(max-width:760px){.links a:not(.btn){display:none}.brand span{display:none}}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,110px) 0 clamp(40px,6vw,80px);position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(24px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(50px,8.4vw,124px);line-height:.92}
+.hero h1 .u{position:relative;display:inline-block;color:var(--ink)}
+.hero h1 .u svg{position:absolute;left:-6%;top:-12%;width:112%;height:124%;overflow:visible;pointer-events:none}
+.hero h1 .strike{position:relative;display:inline-block;color:var(--muted)}
+.hero h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:52%;height:.09em;background:var(--red);transform:rotate(-3deg) scaleX(0);transform-origin:left;transition:transform .6s .9s cubic-bezier(.6,0,.2,1)}
+.drawn .hero h1 .strike::after{transform:rotate(-3deg) scaleX(1)}
+.hero .note{position:absolute;font-size:clamp(22px,2.4vw,32px);transform:rotate(-6deg);opacity:0;transition:opacity .4s 1.5s}
+.drawn .hero .note{opacity:1}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);max-width:34em;color:var(--muted);margin:28px 0 32px}
+.hero .ctas{display:flex;gap:16px;flex-wrap:wrap}
+.badge{position:relative;justify-self:center;width:min(360px,80%);aspect-ratio:1;color:var(--paper)}
+.badge .disc{position:absolute;inset:0;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:12px 12px 0 var(--red);animation:wobble 9s ease-in-out infinite}
+.badge .disc svg{width:100%;height:100%}
+@keyframes wobble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+.badge .tag{position:absolute;right:-6%;bottom:6%;background:var(--paper);border:2px solid var(--ink);padding:8px 12px;font-family:var(--pen);font-size:26px;color:var(--red);transform:rotate(8deg)}
+.draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.6,0,.2,1)}
+.drawn .draw path{stroke-dashoffset:0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.badge{width:min(200px,56%);order:-1}.badge .tag{font-size:21px}}
+
+/* ticker */
+.ticker{border-block:2px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;padding:14px 0}
+.ticker .track{display:flex;width:max-content;animation:roll 32s linear infinite;font-family:var(--serif);font-size:clamp(20px,2.2vw,28px);font-weight:600;white-space:nowrap}
+.ticker span{padding:0 22px;display:flex;align-items:center;gap:44px}
+.ticker span::after{content:"✕";color:var(--red);font-family:var(--sans);font-size:.7em}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* sections */
+.band{padding:clamp(64px,9vw,120px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.head h2{font-size:clamp(40px,6vw,80px)}
+.head p{max-width:30em;color:var(--muted);margin:0}
+.kicker{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--ink);padding:4px 10px;margin-bottom:16px;background:var(--paper)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px}
+.site{grid-column:span 2;text-decoration:none;display:block;position:relative}
+.site.big{grid-column:span 3}
+.frame{border:2px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.site:hover .frame{transform:translate(-4px,-4px) rotate(-.6deg);box-shadow:12px 12px 0 var(--red)}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:2px solid var(--ink);background:var(--paper-2);font-size:12px;font-weight:600}
+.bar i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);display:block;flex:none}
+.bar i:first-child{background:var(--red)}
+.bar b{margin-left:8px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot{aspect-ratio:16/9.3;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.site:hover .shot img{transform:scale(1.04)}
+.site h3{font-size:26px;margin:20px 0 6px;display:flex;align-items:center;gap:10px}
+.site h3 .go{font-family:var(--sans);font-size:18px;color:var(--red);transition:transform .2s}
+.site:hover h3 .go{transform:translate(3px,-3px)}
+.site p{margin:0;color:var(--muted);font-size:15.5px;max-width:34em}
+.site .sticker{position:absolute;top:-14px;right:-10px;z-index:2;background:var(--red);color:#fff;font-family:var(--pen);font-size:24px;padding:4px 12px;transform:rotate(6deg);box-shadow:3px 3px 0 var(--ink)}
+.client{margin-top:36px;font-size:15px;color:var(--muted)}
+@media(max-width:980px){.site,.site.big{grid-column:span 3}}
+@media(max-width:620px){.work{grid-template-columns:1fr}.site,.site.big{grid-column:auto}}
+
+/* services */
+.services{background:var(--ink);color:var(--paper)}
+.services .head p{color:#bdb7aa}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid #2c2c2c}
+.svc li{list-style:none;display:flex;align-items:baseline;gap:18px;padding:22px 4px;border-bottom:2px solid #2c2c2c;font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-weight:600}
+.svc li:nth-child(odd){border-right:2px solid #2c2c2c;padding-right:20px}
+.svc li:nth-child(even){padding-left:24px}
+.svc li small{font-family:var(--sans);font-size:13px;font-weight:800;color:var(--red);min-width:2.2em}
+.svc ul{margin:0;padding:0;display:contents}
+@media(max-width:700px){.svc{grid-template-columns:1fr}.svc li:nth-child(odd){border-right:0;padding-right:4px}.svc li:nth-child(even){padding-left:4px}}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:stretch}
+.plan{border:2px solid var(--ink);background:#fff;padding:30px 26px;display:flex;flex-direction:column;gap:14px;position:relative;box-shadow:8px 8px 0 var(--ink)}
+.plan.pick{box-shadow:8px 8px 0 var(--red)}
+.plan h3{font-family:var(--sans);font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.plan .price{font-family:var(--serif);font-weight:800;font-size:64px;line-height:1;letter-spacing:-.03em}
+.plan .price small{font-family:var(--sans);font-size:18px;font-weight:600;color:var(--muted);letter-spacing:0}
+.plan p{margin:0;color:var(--muted)}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan .pen{position:absolute;top:-22px;right:14px;font-size:30px;transform:rotate(4deg)}
+@media(max-width:900px){.plans{grid-template-columns:1fr;max-width:520px}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
+.polaroid{background:#fff;border:2px solid var(--ink);padding:14px 14px 56px;transform:rotate(-3deg);box-shadow:10px 10px 0 var(--ink);position:relative;max-width:420px}
+.polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:30px}
+.about h2{font-size:clamp(38px,5vw,64px);margin-bottom:22px}
+.about p{font-size:18px;color:var(--muted);max-width:36em}
+.about p strong{color:var(--ink)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}.polaroid{max-width:320px}}
+
+/* contact */
+.contact{background:var(--paper-2);border-top:2px solid var(--ink)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.contact h2{font-size:clamp(40px,6vw,76px);margin-bottom:22px}
+.info{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:16px;font-size:18px}
+.info li span{display:block;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.info a{font-weight:700;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+.social{display:flex;gap:10px;margin-top:22px}
+.social a{border:2px solid var(--ink);padding:8px 14px;font-weight:700;font-size:14px;text-decoration:none}
+.social a:hover{background:var(--ink);color:var(--paper)}
+form{background:#fff;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form label{display:grid;gap:6px;font-weight:700;font-size:14px}
+form .full{grid-column:1/-1}
+input,textarea{font:16px var(--sans);padding:12px 14px;border:2px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);min-height:50px;width:100%;-webkit-appearance:none;appearance:none}
+textarea{min-height:130px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
+form .btn{justify-self:start}
+.thanks{grid-column:1/-1;display:none;font-family:var(--pen);font-size:28px;color:var(--red)}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#bdb7aa;padding:44px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .brand{color:var(--paper)}
+footer .brand svg{color:var(--paper);width:40px;height:40px}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero .note{opacity:1}.draw path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="ugly design co. home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.504 127.505"><path fill="currentColor" d="M32.7261 79.2227L32.7261 80.0508L25.5107 81.3184C24.1943 81.5137 24.1455 80.3926 24.1455 80.3926L24.1455 76.1025C22.9756 78.8809 18.9292 81.3672 15.9067 81.3672C12.0552 81.3672 9.76416 79.7588 9.76416 73.9082L9.76416 63.4761C9.76416 60.5508 9.86133 60.1123 7.03369 59.7222L7.03369 58.8936L15.8091 57.9673L15.8091 73.7617C15.8091 76.4922 17.0767 77.8086 19.9043 77.8086C21.2695 77.8086 23.1221 76.5898 24.1455 74.6397L24.1455 63.6221C24.1455 60.6484 24.3408 60.0147 21.8545 59.7222L21.8545 58.8936L30.2397 57.9673L30.2397 76.4434C30.2397 78.7832 30.6787 78.9785 32.7261 79.2227Z"/><path fill="currentColor" d="M49.9834 65.2798C49.9834 59.8198 48.375 58.7959 46.2783 58.7959C43.8408 58.7959 42.6221 59.8198 42.6221 65.2798C42.6221 70.7393 44.1338 71.7637 46.2783 71.7637C48.5215 71.7637 49.9834 70.7393 49.9834 65.2798ZM39.648 82.2939C35.1631 84.8291 38.6245 88.7285 38.6245 88.7285C41.3057 91.9463 47.2051 93.1162 51.7871 90.4356C55.0049 88.4854 54.6152 85.5606 54.6152 85.5606C54.6152 85.5606 54.1758 82.9766 50.6172 82.9766L43.9873 82.9766C43.4512 82.9766 41.5493 83.0742 39.648 82.2939ZM60.3682 62.0137C59.2461 63.0371 57.4912 62.8911 56.4678 61.7695C55.9805 61.1846 55.7852 60.502 55.8828 59.8198C55.9316 59.4297 54.7617 59.6733 53.9326 60.6973C55.1025 61.916 55.6875 63.5249 55.6875 65.2798C55.6875 69.2285 52.2754 72.5918 46.2783 72.5918C44.377 72.5918 42.9629 72.3486 41.7935 71.8613C40.4771 72.4463 37.5029 76.4434 42.6709 76.4434L49.4961 76.4434C52.8604 76.4434 58.5156 76.834 57.5889 84.1953C57.5889 84.1953 57.3447 88.29 52.2266 91.167C45.4014 94.9688 36.5278 94.5303 34.627 90.5332C32.9204 86.9736 35.8945 83.0742 38.7705 81.8066C37.4541 81.1729 36.2354 79.9053 36.2354 77.7109C36.2354 77.7109 36.187 73.2744 40.9155 71.4707C38.478 70.3984 36.918 67.8633 36.918 65.2798C36.918 61.3311 40.3306 57.9673 46.2783 57.9673C49.4961 57.9673 51.7383 58.7959 53.2988 60.1123C54.7129 58.0645 56.7598 57.4307 57.8818 57.2358C58.8076 57.041 59.9287 57.3335 60.6113 58.1133C61.6348 59.2349 61.5381 60.9897 60.3682 62.0137Z"/><path fill="currentColor" d="M73.042 80.0996L73.042 80.9287L63.0479 80.9287L63.0479 80.0996C64.9004 79.5635 64.9981 77.5156 64.9981 75.0293L64.9981 50.3618C64.9981 48.6553 64.5107 47.9243 62.5606 47.1929L62.5606 46.3643L71.0928 44.5605L71.0928 75.0293C71.0928 77.7109 71.3359 79.6611 73.042 80.0996Z"/><path fill="currentColor" d="M98.54 58.4058L98.54 59.2349C97.5166 59.2349 95.2734 59.332 92.1533 66.8398L84.6943 86.4863C83.4268 89.8018 81.9639 91.167 81.0381 91.8975C80.1602 92.6289 78.4541 92.9219 77.2842 92.3857C75.5781 91.6055 74.8467 89.6064 75.5781 87.9004C76.3574 86.1943 78.3564 85.4141 80.0635 86.1943C80.9404 86.584 81.4766 87.3643 81.7207 88.1924C81.916 88.7773 83.0859 88.4365 83.8652 86.3887L85.7178 81.3672C82.6953 74.3955 76.5039 61.1357 76.5039 61.1357C75.7236 59.2349 74.1641 59.2349 73.4326 59.2349L73.4326 58.4058L84.9385 58.4058L84.9385 59.2349C82.4033 59.2349 83.6709 62.2085 83.6709 62.2085L88.8379 73.2256L91.4219 66.6445C91.4219 66.6445 94.6397 59.186 88.9844 59.2349L88.9844 58.4058L98.54 58.4058Z"/><path fill="currentColor" d="M69.5381 98.4219C69.5381 97.2051 68.7861 96.6035 68.0205 96.6035C67.1934 96.6035 66.3525 97.1924 66.3525 99.1992C66.3525 101.193 66.9922 102.097 68.083 102.097C68.9111 102.097 69.5381 101.495 69.5381 100.617L69.5381 98.4219ZM71.2568 102.223L69.8897 102.448C69.5381 102.511 69.5381 102.223 69.5381 102.223L69.5381 101.532C69.1494 102.172 68.3096 102.461 67.6943 102.461C66.0137 102.461 65.0479 101.131 65.0479 99.375C65.0479 97.4307 66.3145 96.4404 67.9961 96.4404C68.6104 96.4404 69.124 96.6152 69.5381 96.9043L69.5381 94.2949C69.5381 93.8564 69.4131 93.6934 68.8984 93.5928L68.8984 93.4297L70.6172 93.0908L70.6172 101.369C70.6172 101.984 70.7549 102.06 71.2568 102.06L71.2568 102.223Z"/><path fill="currentColor" d="M75.9844 99.1748C75.9844 97.3428 75.1689 96.6035 74.5674 96.6035C73.8525 96.6035 73.0498 97.5938 73.0498 99.1748L75.9844 99.1748ZM76.8623 100.867C76.7246 101.457 76.0352 102.461 74.5547 102.461C72.9863 102.461 71.8701 101.156 71.8701 99.5C71.8701 97.6445 73.0498 96.4404 74.6045 96.4404C76.0596 96.4404 77.0635 97.3682 77.0635 99.3379L73.0498 99.3379C73.0996 101.03 73.8525 101.708 74.8428 101.809C75.5957 101.884 76.4863 101.42 76.7119 100.805L76.8623 100.867Z"/><path fill="currentColor" d="M80.374 102.461C78.8564 102.461 78.1797 101.959 78.1797 101.959L78.1797 100.253L78.3418 100.253C78.4297 101.081 78.7432 102.298 80.374 102.298C81.7041 102.298 81.541 100.968 80.5879 100.341L79.3203 99.5762C78.1162 98.7734 77.8408 98.0205 78.3418 97.1553C78.3418 97.1553 78.7188 96.4404 79.9981 96.4404C81.4404 96.4404 82.042 96.8418 82.042 96.8418L82.042 98.3721L81.8916 98.3721C81.8037 97.6318 81.4531 96.6035 79.9981 96.6035C78.8066 96.6035 78.7188 97.7822 79.8096 98.4717L81.0762 99.2617C82.2051 99.9648 82.5693 100.98 81.9668 101.846C81.9668 101.846 81.541 102.461 80.374 102.461Z"/><path fill="currentColor" d="M83.584 94.7598C83.584 94.3955 83.8604 94.1191 84.2236 94.1191C84.5752 94.1191 84.8633 94.3955 84.8633 94.7598C84.8633 95.1104 84.5752 95.3994 84.2236 95.3994C83.8604 95.3994 83.584 95.1104 83.584 94.7598ZM85.4033 102.348L83.2959 102.348L83.2959 102.185C83.7725 102.047 83.7979 101.821 83.7979 101.182L83.7979 97.707C83.7979 97.2676 83.6973 97.0918 83.1699 96.9541L83.1699 96.8037L84.8887 96.4404L84.8887 101.182C84.8887 101.884 84.9512 102.071 85.4033 102.185L85.4033 102.348Z"/><path fill="currentColor" d="M89.041 96.6035C88.4131 96.6035 87.7861 96.9541 87.7861 98.3594C87.7861 99.7637 88.4883 100.128 89.041 100.128C89.6172 100.128 90.3076 99.7637 90.3076 98.3594C90.3076 96.9541 89.5801 96.6035 89.041 96.6035ZM90.333 104.643C91.3106 104.041 91.2227 103.251 91.2227 103.251C91.2227 103.251 91.1729 102.611 90.0938 102.611L88.3633 102.611C88.2256 102.611 87.7363 102.624 87.2969 102.448C86.1055 103.238 87.084 104.329 87.0586 104.305C87.6484 105.007 89.2158 105.333 90.333 104.643ZM91.6367 97.2676C91.5371 97.1426 91.4863 96.9922 91.5244 96.8535C91.5488 96.7539 91.1602 96.8037 90.9346 97.1299C91.2481 97.4434 91.3984 97.9072 91.3984 98.3594C91.3984 99.375 90.5078 100.291 89.041 100.291C88.5518 100.291 88.1748 100.216 87.8486 100.077C87.2598 100.178 86.6328 101.47 88.1123 101.47L89.6172 101.47C90.4834 101.47 92.001 101.42 91.7754 103.063C91.7754 103.063 91.7373 104.041 90.4199 104.781C88.7022 105.747 86.7324 105.559 86.2188 104.605C85.7549 103.752 86.3066 102.824 87.1338 102.36C86.7705 102.185 86.5693 101.846 86.5693 101.395C86.5693 101.395 86.5195 100.341 87.6856 100.002C87.0215 99.7139 86.6953 99.0234 86.6953 98.3594C86.6953 97.3428 87.5986 96.4404 89.041 96.4404C89.793 96.4404 90.4082 96.666 90.8213 97.0293C91.1475 96.54 91.6494 96.3652 91.9502 96.3272C92.1514 96.3145 92.3897 96.377 92.5273 96.54C92.7158 96.791 92.6777 97.1426 92.4395 97.3428C92.1885 97.5439 91.8252 97.5186 91.6367 97.2676Z"/><path fill="currentColor" d="M98.6973 102.348L96.5898 102.348L96.5898 102.197C97.0664 102.06 97.0918 101.821 97.0918 101.182L97.0918 98.4844C97.0918 97.6318 96.6406 97.0674 95.8125 97.0674C95.1602 97.0674 94.6338 97.6943 94.5332 98.1455L94.5332 101.193C94.5332 101.884 94.5957 102.071 95.0469 102.185L95.0469 102.348L92.9404 102.348L92.9404 102.185C93.417 102.047 93.4297 101.833 93.4297 101.193L93.4297 97.6943C93.4297 97.2549 93.3291 97.0918 92.8018 96.9541L92.8018 96.8037L94.5332 96.4404L94.5332 97.7568C94.7969 97.0293 95.6621 96.4404 96.4522 96.4404C97.4678 96.4404 98.1826 96.9297 98.1826 98.4473L98.1826 101.182C98.1826 101.871 98.2578 102.084 98.6973 102.197L98.6973 102.348Z"/><path fill="currentColor" d="M99.7129 101.67C99.7129 101.257 100.039 100.918 100.453 100.918C100.854 100.918 101.193 101.257 101.193 101.67C101.193 102.084 100.854 102.41 100.453 102.41C100.039 102.41 99.7129 102.084 99.7129 101.67Z"/><path fill="currentColor" d="M63.752 2C29.7017 2 2 29.7022 2 63.7524C2 97.8027 29.7017 125.505 63.752 125.505C97.8018 125.505 125.504 97.8027 125.504 63.7524C125.504 29.7022 97.8018 2 63.752 2ZM63.752 127.505C28.5991 127.505 0 98.9053 0 63.7524C0 28.5991 28.5991 0 63.752 0C98.9053 0 127.504 28.5991 127.504 63.7524C127.504 98.9053 98.9053 127.505 63.752 127.505Z"/></svg><span>ugly design co.</span></a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#about">About</a>
+      <a class="btn" href="#contact">Get a quote</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Web design &amp; hosting · Council Bluffs, Iowa</span>
+      <h1>Let's make something <span class="u">ugly<svg class="draw" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 58C10 22 70 6 118 10s82 30 70 58c-12 26-80 30-124 24C26 87 6 70 22 44" fill="none" stroke="#e1251b" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span> <span class="strike">beautiful</span> together.</h1>
+      <p class="lede">I'm Eric, a one-person web studio. I design, build, host, and keep your site updated, so it looks like nobody else's and actually brings in business. The name is the joke. The work isn't.</p>
+      <div class="ctas">
+        <a class="btn" href="#contact">Get a quote</a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+    </div>
+    <div class="badge" aria-hidden="true">
+      <div class="disc"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.504 127.505"><path fill="currentColor" d="M32.7261 79.2227L32.7261 80.0508L25.5107 81.3184C24.1943 81.5137 24.1455 80.3926 24.1455 80.3926L24.1455 76.1025C22.9756 78.8809 18.9292 81.3672 15.9067 81.3672C12.0552 81.3672 9.76416 79.7588 9.76416 73.9082L9.76416 63.4761C9.76416 60.5508 9.86133 60.1123 7.03369 59.7222L7.03369 58.8936L15.8091 57.9673L15.8091 73.7617C15.8091 76.4922 17.0767 77.8086 19.9043 77.8086C21.2695 77.8086 23.1221 76.5898 24.1455 74.6397L24.1455 63.6221C24.1455 60.6484 24.3408 60.0147 21.8545 59.7222L21.8545 58.8936L30.2397 57.9673L30.2397 76.4434C30.2397 78.7832 30.6787 78.9785 32.7261 79.2227Z"/><path fill="currentColor" d="M49.9834 65.2798C49.9834 59.8198 48.375 58.7959 46.2783 58.7959C43.8408 58.7959 42.6221 59.8198 42.6221 65.2798C42.6221 70.7393 44.1338 71.7637 46.2783 71.7637C48.5215 71.7637 49.9834 70.7393 49.9834 65.2798ZM39.648 82.2939C35.1631 84.8291 38.6245 88.7285 38.6245 88.7285C41.3057 91.9463 47.2051 93.1162 51.7871 90.4356C55.0049 88.4854 54.6152 85.5606 54.6152 85.5606C54.6152 85.5606 54.1758 82.9766 50.6172 82.9766L43.9873 82.9766C43.4512 82.9766 41.5493 83.0742 39.648 82.2939ZM60.3682 62.0137C59.2461 63.0371 57.4912 62.8911 56.4678 61.7695C55.9805 61.1846 55.7852 60.502 55.8828 59.8198C55.9316 59.4297 54.7617 59.6733 53.9326 60.6973C55.1025 61.916 55.6875 63.5249 55.6875 65.2798C55.6875 69.2285 52.2754 72.5918 46.2783 72.5918C44.377 72.5918 42.9629 72.3486 41.7935 71.8613C40.4771 72.4463 37.5029 76.4434 42.6709 76.4434L49.4961 76.4434C52.8604 76.4434 58.5156 76.834 57.5889 84.1953C57.5889 84.1953 57.3447 88.29 52.2266 91.167C45.4014 94.9688 36.5278 94.5303 34.627 90.5332C32.9204 86.9736 35.8945 83.0742 38.7705 81.8066C37.4541 81.1729 36.2354 79.9053 36.2354 77.7109C36.2354 77.7109 36.187 73.2744 40.9155 71.4707C38.478 70.3984 36.918 67.8633 36.918 65.2798C36.918 61.3311 40.3306 57.9673 46.2783 57.9673C49.4961 57.9673 51.7383 58.7959 53.2988 60.1123C54.7129 58.0645 56.7598 57.4307 57.8818 57.2358C58.8076 57.041 59.9287 57.3335 60.6113 58.1133C61.6348 59.2349 61.5381 60.9897 60.3682 62.0137Z"/><path fill="currentColor" d="M73.042 80.0996L73.042 80.9287L63.0479 80.9287L63.0479 80.0996C64.9004 79.5635 64.9981 77.5156 64.9981 75.0293L64.9981 50.3618C64.9981 48.6553 64.5107 47.9243 62.5606 47.1929L62.5606 46.3643L71.0928 44.5605L71.0928 75.0293C71.0928 77.7109 71.3359 79.6611 73.042 80.0996Z"/><path fill="currentColor" d="M98.54 58.4058L98.54 59.2349C97.5166 59.2349 95.2734 59.332 92.1533 66.8398L84.6943 86.4863C83.4268 89.8018 81.9639 91.167 81.0381 91.8975C80.1602 92.6289 78.4541 92.9219 77.2842 92.3857C75.5781 91.6055 74.8467 89.6064 75.5781 87.9004C76.3574 86.1943 78.3564 85.4141 80.0635 86.1943C80.9404 86.584 81.4766 87.3643 81.7207 88.1924C81.916 88.7773 83.0859 88.4365 83.8652 86.3887L85.7178 81.3672C82.6953 74.3955 76.5039 61.1357 76.5039 61.1357C75.7236 59.2349 74.1641 59.2349 73.4326 59.2349L73.4326 58.4058L84.9385 58.4058L84.9385 59.2349C82.4033 59.2349 83.6709 62.2085 83.6709 62.2085L88.8379 73.2256L91.4219 66.6445C91.4219 66.6445 94.6397 59.186 88.9844 59.2349L88.9844 58.4058L98.54 58.4058Z"/><path fill="currentColor" d="M69.5381 98.4219C69.5381 97.2051 68.7861 96.6035 68.0205 96.6035C67.1934 96.6035 66.3525 97.1924 66.3525 99.1992C66.3525 101.193 66.9922 102.097 68.083 102.097C68.9111 102.097 69.5381 101.495 69.5381 100.617L69.5381 98.4219ZM71.2568 102.223L69.8897 102.448C69.5381 102.511 69.5381 102.223 69.5381 102.223L69.5381 101.532C69.1494 102.172 68.3096 102.461 67.6943 102.461C66.0137 102.461 65.0479 101.131 65.0479 99.375C65.0479 97.4307 66.3145 96.4404 67.9961 96.4404C68.6104 96.4404 69.124 96.6152 69.5381 96.9043L69.5381 94.2949C69.5381 93.8564 69.4131 93.6934 68.8984 93.5928L68.8984 93.4297L70.6172 93.0908L70.6172 101.369C70.6172 101.984 70.7549 102.06 71.2568 102.06L71.2568 102.223Z"/><path fill="currentColor" d="M75.9844 99.1748C75.9844 97.3428 75.1689 96.6035 74.5674 96.6035C73.8525 96.6035 73.0498 97.5938 73.0498 99.1748L75.9844 99.1748ZM76.8623 100.867C76.7246 101.457 76.0352 102.461 74.5547 102.461C72.9863 102.461 71.8701 101.156 71.8701 99.5C71.8701 97.6445 73.0498 96.4404 74.6045 96.4404C76.0596 96.4404 77.0635 97.3682 77.0635 99.3379L73.0498 99.3379C73.0996 101.03 73.8525 101.708 74.8428 101.809C75.5957 101.884 76.4863 101.42 76.7119 100.805L76.8623 100.867Z"/><path fill="currentColor" d="M80.374 102.461C78.8564 102.461 78.1797 101.959 78.1797 101.959L78.1797 100.253L78.3418 100.253C78.4297 101.081 78.7432 102.298 80.374 102.298C81.7041 102.298 81.541 100.968 80.5879 100.341L79.3203 99.5762C78.1162 98.7734 77.8408 98.0205 78.3418 97.1553C78.3418 97.1553 78.7188 96.4404 79.9981 96.4404C81.4404 96.4404 82.042 96.8418 82.042 96.8418L82.042 98.3721L81.8916 98.3721C81.8037 97.6318 81.4531 96.6035 79.9981 96.6035C78.8066 96.6035 78.7188 97.7822 79.8096 98.4717L81.0762 99.2617C82.2051 99.9648 82.5693 100.98 81.9668 101.846C81.9668 101.846 81.541 102.461 80.374 102.461Z"/><path fill="currentColor" d="M83.584 94.7598C83.584 94.3955 83.8604 94.1191 84.2236 94.1191C84.5752 94.1191 84.8633 94.3955 84.8633 94.7598C84.8633 95.1104 84.5752 95.3994 84.2236 95.3994C83.8604 95.3994 83.584 95.1104 83.584 94.7598ZM85.4033 102.348L83.2959 102.348L83.2959 102.185C83.7725 102.047 83.7979 101.821 83.7979 101.182L83.7979 97.707C83.7979 97.2676 83.6973 97.0918 83.1699 96.9541L83.1699 96.8037L84.8887 96.4404L84.8887 101.182C84.8887 101.884 84.9512 102.071 85.4033 102.185L85.4033 102.348Z"/><path fill="currentColor" d="M89.041 96.6035C88.4131 96.6035 87.7861 96.9541 87.7861 98.3594C87.7861 99.7637 88.4883 100.128 89.041 100.128C89.6172 100.128 90.3076 99.7637 90.3076 98.3594C90.3076 96.9541 89.5801 96.6035 89.041 96.6035ZM90.333 104.643C91.3106 104.041 91.2227 103.251 91.2227 103.251C91.2227 103.251 91.1729 102.611 90.0938 102.611L88.3633 102.611C88.2256 102.611 87.7363 102.624 87.2969 102.448C86.1055 103.238 87.084 104.329 87.0586 104.305C87.6484 105.007 89.2158 105.333 90.333 104.643ZM91.6367 97.2676C91.5371 97.1426 91.4863 96.9922 91.5244 96.8535C91.5488 96.7539 91.1602 96.8037 90.9346 97.1299C91.2481 97.4434 91.3984 97.9072 91.3984 98.3594C91.3984 99.375 90.5078 100.291 89.041 100.291C88.5518 100.291 88.1748 100.216 87.8486 100.077C87.2598 100.178 86.6328 101.47 88.1123 101.47L89.6172 101.47C90.4834 101.47 92.001 101.42 91.7754 103.063C91.7754 103.063 91.7373 104.041 90.4199 104.781C88.7022 105.747 86.7324 105.559 86.2188 104.605C85.7549 103.752 86.3066 102.824 87.1338 102.36C86.7705 102.185 86.5693 101.846 86.5693 101.395C86.5693 101.395 86.5195 100.341 87.6856 100.002C87.0215 99.7139 86.6953 99.0234 86.6953 98.3594C86.6953 97.3428 87.5986 96.4404 89.041 96.4404C89.793 96.4404 90.4082 96.666 90.8213 97.0293C91.1475 96.54 91.6494 96.3652 91.9502 96.3272C92.1514 96.3145 92.3897 96.377 92.5273 96.54C92.7158 96.791 92.6777 97.1426 92.4395 97.3428C92.1885 97.5439 91.8252 97.5186 91.6367 97.2676Z"/><path fill="currentColor" d="M98.6973 102.348L96.5898 102.348L96.5898 102.197C97.0664 102.06 97.0918 101.821 97.0918 101.182L97.0918 98.4844C97.0918 97.6318 96.6406 97.0674 95.8125 97.0674C95.1602 97.0674 94.6338 97.6943 94.5332 98.1455L94.5332 101.193C94.5332 101.884 94.5957 102.071 95.0469 102.185L95.0469 102.348L92.9404 102.348L92.9404 102.185C93.417 102.047 93.4297 101.833 93.4297 101.193L93.4297 97.6943C93.4297 97.2549 93.3291 97.0918 92.8018 96.9541L92.8018 96.8037L94.5332 96.4404L94.5332 97.7568C94.7969 97.0293 95.6621 96.4404 96.4522 96.4404C97.4678 96.4404 98.1826 96.9297 98.1826 98.4473L98.1826 101.182C98.1826 101.871 98.2578 102.084 98.6973 102.197L98.6973 102.348Z"/><path fill="currentColor" d="M99.7129 101.67C99.7129 101.257 100.039 100.918 100.453 100.918C100.854 100.918 101.193 101.257 101.193 101.67C101.193 102.084 100.854 102.41 100.453 102.41C100.039 102.41 99.7129 102.084 99.7129 101.67Z"/><path fill="currentColor" d="M63.752 2C29.7017 2 2 29.7022 2 63.7524C2 97.8027 29.7017 125.505 63.752 125.505C97.8018 125.505 125.504 97.8027 125.504 63.7524C125.504 29.7022 97.8018 2 63.752 2ZM63.752 127.505C28.5991 127.505 0 98.9053 0 63.7524C0 28.5991 28.5991 0 63.752 0C98.9053 0 127.504 28.5991 127.504 63.7524C127.504 98.9053 98.9053 127.505 63.752 127.505Z"/></svg></div>
+      <div class="tag">on purpose.</div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="kicker">Recent work</span><h2>Not one of these is ugly.</h2></div>
+      <p>Every site gets its own look. No templates, no themes, no two alike. Here's a stack of recent launches, all designed, built, and hosted by ugly design co.</p>
+    </div>
+    <div class="work" id="grid"></div>
+    <p class="client reveal">Built for Christ Community Church in Omaha and the ministries it runs. Every site is live. Click one and poke around.</p>
+  </div>
+</section>
+
+<section class="band services" id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="kicker" style="background:var(--ink);border-color:var(--paper)">What I do</span><h2>The whole job, one person.</h2></div>
+      <p>No handoffs, no account managers, no "let me check with the developer." You talk to the person doing the work.</p>
+    </div>
+    <ul class="svc reveal" id="svc"></ul>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="kicker">Pricing</span><h2>Pick a plan.</h2></div>
+      <p>Straightforward prices, no surprise invoices. Not sure which fits? Ask. I'll tell you honestly.</p>
+    </div>
+    <div class="plans">
+      <article class="plan pick reveal">
+        <span class="pen">most popular</span>
+        <h3>Small business retainer</h3>
+        <div class="price">$250<small> /month</small></div>
+        <p>This package includes a FREE website, annual hosting, and unlimited updates. Hire me to be your personal web designer. (12 month contract required.)</p>
+        <a class="btn" href="#contact" data-plan="Small business retainer">Book appointment</a>
+      </article>
+      <article class="plan reveal">
+        <h3>Small business website</h3>
+        <div class="price">$500</div>
+        <p>This package includes a custom website build and the first year of hosting for free. Hosting is $100/yr after first year.</p>
+        <a class="btn ghost" href="#contact" data-plan="Small business website">Book appointment</a>
+      </article>
+      <article class="plan reveal">
+        <h3>Large business package</h3>
+        <div class="price">$3,500</div>
+        <p>This package includes a multi-page website design, SEO optimization, and free hosting for the first year. (Can be combined with the retainer package.)</p>
+        <a class="btn ghost" href="#contact" data-plan="Large business package">Book appointment</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about" style="padding-top:0">
+  <div class="wrap">
+    <figure class="polaroid reveal"><img src="assets/eric.jpg" alt="Eric Wendt, owner of ugly design co." loading="lazy"><figcaption class="pen">hi, it's me.</figcaption></figure>
+    <div class="reveal">
+      <span class="kicker">Nice to meet me</span>
+      <h2>The irony of the name is just the beginning.</h2>
+      <p>I'm <strong>Eric Wendt</strong>, and I am ugly design co. One person, doing the design, the development, and the SEO, so nothing gets lost between people who've never met your business.</p>
+      <p>I started this to break the cookie-cutter habit. Your website should look as distinct as the business behind it, load fast, work on every phone, and show up when people search. If it doesn't do all of that, it's ugly in the bad way.</p>
+      <p>Based in Council Bluffs, working with businesses of every size.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Contact</span>
+      <h2>Let's make an appointment.</h2>
+      <p style="color:var(--muted);font-size:18px;max-width:30em">Tell me about your business and what's not working. I'll get back to you with honest next steps and a real price.</p>
+      <ul class="info">
+        <li><span>Phone</span><a href="tel:+14025770670">+1 (402) 577-0670</a></li>
+        <li><span>Email</span><a href="mailto:eric@uglydesign.co">eric@uglydesign.co</a></li>
+        <li><span>Location</span>Council Bluffs, Iowa</li>
+      </ul>
+      <div class="social">
+        <a href="https://www.instagram.com/uglydesignco/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/uglydesignco" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://x.com/uglydesignco" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+    <form name="Contact Form" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="form" class="reveal">
+      <input type="hidden" name="form-name" value="Contact Form">
+      <p class="sr"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      <label class="full">Phone<input type="tel" name="phone" autocomplete="tel"></label>
+      <label class="full">Message<textarea name="Message" id="msg" placeholder="What does your business do, and what do you need?"></textarea></label>
+      <button class="btn" type="submit">Make an appointment</button>
+      <div class="thanks" id="thanks" role="status">Got it. Talk soon.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.504 127.505"><path fill="currentColor" d="M32.7261 79.2227L32.7261 80.0508L25.5107 81.3184C24.1943 81.5137 24.1455 80.3926 24.1455 80.3926L24.1455 76.1025C22.9756 78.8809 18.9292 81.3672 15.9067 81.3672C12.0552 81.3672 9.76416 79.7588 9.76416 73.9082L9.76416 63.4761C9.76416 60.5508 9.86133 60.1123 7.03369 59.7222L7.03369 58.8936L15.8091 57.9673L15.8091 73.7617C15.8091 76.4922 17.0767 77.8086 19.9043 77.8086C21.2695 77.8086 23.1221 76.5898 24.1455 74.6397L24.1455 63.6221C24.1455 60.6484 24.3408 60.0147 21.8545 59.7222L21.8545 58.8936L30.2397 57.9673L30.2397 76.4434C30.2397 78.7832 30.6787 78.9785 32.7261 79.2227Z"/><path fill="currentColor" d="M49.9834 65.2798C49.9834 59.8198 48.375 58.7959 46.2783 58.7959C43.8408 58.7959 42.6221 59.8198 42.6221 65.2798C42.6221 70.7393 44.1338 71.7637 46.2783 71.7637C48.5215 71.7637 49.9834 70.7393 49.9834 65.2798ZM39.648 82.2939C35.1631 84.8291 38.6245 88.7285 38.6245 88.7285C41.3057 91.9463 47.2051 93.1162 51.7871 90.4356C55.0049 88.4854 54.6152 85.5606 54.6152 85.5606C54.6152 85.5606 54.1758 82.9766 50.6172 82.9766L43.9873 82.9766C43.4512 82.9766 41.5493 83.0742 39.648 82.2939ZM60.3682 62.0137C59.2461 63.0371 57.4912 62.8911 56.4678 61.7695C55.9805 61.1846 55.7852 60.502 55.8828 59.8198C55.9316 59.4297 54.7617 59.6733 53.9326 60.6973C55.1025 61.916 55.6875 63.5249 55.6875 65.2798C55.6875 69.2285 52.2754 72.5918 46.2783 72.5918C44.377 72.5918 42.9629 72.3486 41.7935 71.8613C40.4771 72.4463 37.5029 76.4434 42.6709 76.4434L49.4961 76.4434C52.8604 76.4434 58.5156 76.834 57.5889 84.1953C57.5889 84.1953 57.3447 88.29 52.2266 91.167C45.4014 94.9688 36.5278 94.5303 34.627 90.5332C32.9204 86.9736 35.8945 83.0742 38.7705 81.8066C37.4541 81.1729 36.2354 79.9053 36.2354 77.7109C36.2354 77.7109 36.187 73.2744 40.9155 71.4707C38.478 70.3984 36.918 67.8633 36.918 65.2798C36.918 61.3311 40.3306 57.9673 46.2783 57.9673C49.4961 57.9673 51.7383 58.7959 53.2988 60.1123C54.7129 58.0645 56.7598 57.4307 57.8818 57.2358C58.8076 57.041 59.9287 57.3335 60.6113 58.1133C61.6348 59.2349 61.5381 60.9897 60.3682 62.0137Z"/><path fill="currentColor" d="M73.042 80.0996L73.042 80.9287L63.0479 80.9287L63.0479 80.0996C64.9004 79.5635 64.9981 77.5156 64.9981 75.0293L64.9981 50.3618C64.9981 48.6553 64.5107 47.9243 62.5606 47.1929L62.5606 46.3643L71.0928 44.5605L71.0928 75.0293C71.0928 77.7109 71.3359 79.6611 73.042 80.0996Z"/><path fill="currentColor" d="M98.54 58.4058L98.54 59.2349C97.5166 59.2349 95.2734 59.332 92.1533 66.8398L84.6943 86.4863C83.4268 89.8018 81.9639 91.167 81.0381 91.8975C80.1602 92.6289 78.4541 92.9219 77.2842 92.3857C75.5781 91.6055 74.8467 89.6064 75.5781 87.9004C76.3574 86.1943 78.3564 85.4141 80.0635 86.1943C80.9404 86.584 81.4766 87.3643 81.7207 88.1924C81.916 88.7773 83.0859 88.4365 83.8652 86.3887L85.7178 81.3672C82.6953 74.3955 76.5039 61.1357 76.5039 61.1357C75.7236 59.2349 74.1641 59.2349 73.4326 59.2349L73.4326 58.4058L84.9385 58.4058L84.9385 59.2349C82.4033 59.2349 83.6709 62.2085 83.6709 62.2085L88.8379 73.2256L91.4219 66.6445C91.4219 66.6445 94.6397 59.186 88.9844 59.2349L88.9844 58.4058L98.54 58.4058Z"/><path fill="currentColor" d="M69.5381 98.4219C69.5381 97.2051 68.7861 96.6035 68.0205 96.6035C67.1934 96.6035 66.3525 97.1924 66.3525 99.1992C66.3525 101.193 66.9922 102.097 68.083 102.097C68.9111 102.097 69.5381 101.495 69.5381 100.617L69.5381 98.4219ZM71.2568 102.223L69.8897 102.448C69.5381 102.511 69.5381 102.223 69.5381 102.223L69.5381 101.532C69.1494 102.172 68.3096 102.461 67.6943 102.461C66.0137 102.461 65.0479 101.131 65.0479 99.375C65.0479 97.4307 66.3145 96.4404 67.9961 96.4404C68.6104 96.4404 69.124 96.6152 69.5381 96.9043L69.5381 94.2949C69.5381 93.8564 69.4131 93.6934 68.8984 93.5928L68.8984 93.4297L70.6172 93.0908L70.6172 101.369C70.6172 101.984 70.7549 102.06 71.2568 102.06L71.2568 102.223Z"/><path fill="currentColor" d="M75.9844 99.1748C75.9844 97.3428 75.1689 96.6035 74.5674 96.6035C73.8525 96.6035 73.0498 97.5938 73.0498 99.1748L75.9844 99.1748ZM76.8623 100.867C76.7246 101.457 76.0352 102.461 74.5547 102.461C72.9863 102.461 71.8701 101.156 71.8701 99.5C71.8701 97.6445 73.0498 96.4404 74.6045 96.4404C76.0596 96.4404 77.0635 97.3682 77.0635 99.3379L73.0498 99.3379C73.0996 101.03 73.8525 101.708 74.8428 101.809C75.5957 101.884 76.4863 101.42 76.7119 100.805L76.8623 100.867Z"/><path fill="currentColor" d="M80.374 102.461C78.8564 102.461 78.1797 101.959 78.1797 101.959L78.1797 100.253L78.3418 100.253C78.4297 101.081 78.7432 102.298 80.374 102.298C81.7041 102.298 81.541 100.968 80.5879 100.341L79.3203 99.5762C78.1162 98.7734 77.8408 98.0205 78.3418 97.1553C78.3418 97.1553 78.7188 96.4404 79.9981 96.4404C81.4404 96.4404 82.042 96.8418 82.042 96.8418L82.042 98.3721L81.8916 98.3721C81.8037 97.6318 81.4531 96.6035 79.9981 96.6035C78.8066 96.6035 78.7188 97.7822 79.8096 98.4717L81.0762 99.2617C82.2051 99.9648 82.5693 100.98 81.9668 101.846C81.9668 101.846 81.541 102.461 80.374 102.461Z"/><path fill="currentColor" d="M83.584 94.7598C83.584 94.3955 83.8604 94.1191 84.2236 94.1191C84.5752 94.1191 84.8633 94.3955 84.8633 94.7598C84.8633 95.1104 84.5752 95.3994 84.2236 95.3994C83.8604 95.3994 83.584 95.1104 83.584 94.7598ZM85.4033 102.348L83.2959 102.348L83.2959 102.185C83.7725 102.047 83.7979 101.821 83.7979 101.182L83.7979 97.707C83.7979 97.2676 83.6973 97.0918 83.1699 96.9541L83.1699 96.8037L84.8887 96.4404L84.8887 101.182C84.8887 101.884 84.9512 102.071 85.4033 102.185L85.4033 102.348Z"/><path fill="currentColor" d="M89.041 96.6035C88.4131 96.6035 87.7861 96.9541 87.7861 98.3594C87.7861 99.7637 88.4883 100.128 89.041 100.128C89.6172 100.128 90.3076 99.7637 90.3076 98.3594C90.3076 96.9541 89.5801 96.6035 89.041 96.6035ZM90.333 104.643C91.3106 104.041 91.2227 103.251 91.2227 103.251C91.2227 103.251 91.1729 102.611 90.0938 102.611L88.3633 102.611C88.2256 102.611 87.7363 102.624 87.2969 102.448C86.1055 103.238 87.084 104.329 87.0586 104.305C87.6484 105.007 89.2158 105.333 90.333 104.643ZM91.6367 97.2676C91.5371 97.1426 91.4863 96.9922 91.5244 96.8535C91.5488 96.7539 91.1602 96.8037 90.9346 97.1299C91.2481 97.4434 91.3984 97.9072 91.3984 98.3594C91.3984 99.375 90.5078 100.291 89.041 100.291C88.5518 100.291 88.1748 100.216 87.8486 100.077C87.2598 100.178 86.6328 101.47 88.1123 101.47L89.6172 101.47C90.4834 101.47 92.001 101.42 91.7754 103.063C91.7754 103.063 91.7373 104.041 90.4199 104.781C88.7022 105.747 86.7324 105.559 86.2188 104.605C85.7549 103.752 86.3066 102.824 87.1338 102.36C86.7705 102.185 86.5693 101.846 86.5693 101.395C86.5693 101.395 86.5195 100.341 87.6856 100.002C87.0215 99.7139 86.6953 99.0234 86.6953 98.3594C86.6953 97.3428 87.5986 96.4404 89.041 96.4404C89.793 96.4404 90.4082 96.666 90.8213 97.0293C91.1475 96.54 91.6494 96.3652 91.9502 96.3272C92.1514 96.3145 92.3897 96.377 92.5273 96.54C92.7158 96.791 92.6777 97.1426 92.4395 97.3428C92.1885 97.5439 91.8252 97.5186 91.6367 97.2676Z"/><path fill="currentColor" d="M98.6973 102.348L96.5898 102.348L96.5898 102.197C97.0664 102.06 97.0918 101.821 97.0918 101.182L97.0918 98.4844C97.0918 97.6318 96.6406 97.0674 95.8125 97.0674C95.1602 97.0674 94.6338 97.6943 94.5332 98.1455L94.5332 101.193C94.5332 101.884 94.5957 102.071 95.0469 102.185L95.0469 102.348L92.9404 102.348L92.9404 102.185C93.417 102.047 93.4297 101.833 93.4297 101.193L93.4297 97.6943C93.4297 97.2549 93.3291 97.0918 92.8018 96.9541L92.8018 96.8037L94.5332 96.4404L94.5332 97.7568C94.7969 97.0293 95.6621 96.4404 96.4522 96.4404C97.4678 96.4404 98.1826 96.9297 98.1826 98.4473L98.1826 101.182C98.1826 101.871 98.2578 102.084 98.6973 102.197L98.6973 102.348Z"/><path fill="currentColor" d="M99.7129 101.67C99.7129 101.257 100.039 100.918 100.453 100.918C100.854 100.918 101.193 101.257 101.193 101.67C101.193 102.084 100.854 102.41 100.453 102.41C100.039 102.41 99.7129 102.084 99.7129 101.67Z"/><path fill="currentColor" d="M63.752 2C29.7017 2 2 29.7022 2 63.7524C2 97.8027 29.7017 125.505 63.752 125.505C97.8018 125.505 125.504 97.8027 125.504 63.7524C125.504 29.7022 97.8018 2 63.752 2ZM63.752 127.505C28.5991 127.505 0 98.9053 0 63.7524C0 28.5991 28.5991 0 63.752 0C98.9053 0 127.504 28.5991 127.504 63.7524C127.504 98.9053 98.9053 127.505 63.752 127.505Z"/></svg><span>ugly design co.</span></a>
+    <div>© <span id="yr">2026</span> ugly design co. · Council Bluffs, Iowa</div>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const SITES=[
+ {k:'christmas',n:'Christmas with CCC',u:'christmaswithccc.com',d:'A night-sky Christmas Eve invite built around the magi, with service times, a what-to-expect guide, and a watch-online option.',big:1,tag:'fresh'},
+ {k:'thrive',n:'Thrive Gathering',u:'thethrivegathering.com',d:'A women\'s conference site with hand-drawn florals, ticketing up front, and a speaker spotlight.',big:1},
+ {k:'upward',n:'Upward Sports Omaha',u:'upwardomaha.com',d:'Youth soccer, flag football, and cheer. Registration, sizing, and team info that volunteers can edit themselves.'},
+ {k:'esl',n:'ESL Omaha',u:'eslomaha.com',d:'Free English classes for adults, with a language switcher across the top so newcomers can read it in their own language.',tag:'multilingual'},
+ {k:'residency',n:'Church Residency',u:'cccresidency.org',d:'A two-year ministry residency. Recruiting site with resident profiles and an application flow.'},
+ {k:'uncomfy',n:'unCOMFORTABLE',u:'uncomfy.org',d:'A weekly culture-and-faith podcast. Latest episode on top, listen links everywhere, episode archive below.'},
+ {k:'science',n:'Science & Faith Conference',u:'scienceandfaithconference.com',d:'A space-themed archive of every session, message, and resource from the weekend. Click the sky.'},
+ {k:'integrity',n:'Men of Integrity',u:'findintegrity.com',d:'A confidential men\'s group. Calm, direct, and built to make the first step feel private and easy.'},
+ {k:'bring',n:'Bring Everyone',u:'bringeveryone.cccomaha.org',d:'A book launch site with the cover front and center, buy links, and an audio conversation with the author.'},
+ {k:'archive',n:'Series Resources',u:'cccarchive.com',d:'A searchable library of reading plans, discussion guides, and booklets from past message series.'},
+ {k:'reach',n:'Reach One More',u:'reachonemore.cccomaha.org',d:'A single-page reference site telling the story of a church-wide outreach initiative.'}
+];
+document.getElementById('grid').innerHTML=SITES.map(s=>`<a class="site reveal${s.big?' big':''}" href="https://${esc(s.u)}" target="_blank" rel="noopener">${s.tag?`<span class="sticker">${esc(s.tag)}</span>`:''}<div class="frame"><div class="bar"><i></i><i></i><i></i><b>${esc(s.u)}</b></div><div class="shot"><img src="assets/work/${esc(s.k)}.jpg" alt="${esc(s.n)} homepage" loading="lazy"></div></div><h3>${esc(s.n)} <span class="go">↗</span></h3><p>${esc(s.d)}</p></a>`).join('');
+
+const SVC=['Web Design','Web Development','SEO Optimization','Mobile Friendly Design','E-Commerce Solutions','Website Maintenance and Support','Branding and Graphic Design','Brand Strategy','Retainers','1 on 1 Training'];
+document.getElementById('svc').innerHTML=SVC.map((s,i)=>`<li><small>${String(i+1).padStart(2,'0')}</small>${esc(s)}</li>`).join('');
+
+const T=['Custom, never templated','Mobile first','Hosting included','Unlimited updates on retainer','SEO built in','One person, start to finish','Council Bluffs, Iowa'];
+const run=T.map(t=>`<span>${esc(t)}</span>`).join('');document.getElementById('ticker').innerHTML=run+run;
+
+requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('drawn'),250));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*.08+'s';io.observe(el)});
+
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const m=document.getElementById('msg');if(!m.value)m.value='I\'m interested in the '+a.dataset.plan+'. ';}));
+
+const form=document.getElementById('form');
+form.addEventListener('submit',e=>{e.preventDefault();
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+ .then(r=>{if(!r.ok)throw 0;form.reset();const t=document.getElementById('thanks');t.textContent='Got it. Talk soon.';t.style.display='block'})
+ .catch(()=>{const t=document.getElementById('thanks');t.textContent='That didn’t send. Email eric@uglydesign.co instead.';t.style.display='block'});
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
