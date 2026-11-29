@@ -153,6 +153,7 @@ nav .brand:hover svg,nav .brand:focus-visible svg{animation:jelly .7s ease both}
 .plan .price{font-family:var(--serif);font-weight:800;font-size:clamp(46px,5vw,64px);line-height:1;letter-spacing:-.03em}
 .plan .price small{font-family:var(--sans);font-size:18px;font-weight:600;color:var(--muted);letter-spacing:0}
 .plan p{margin:0;color:var(--muted)}
+.plan p.terms{color:var(--ink);font-weight:700;margin-top:-4px}
 .plan .btn{margin-top:auto;justify-content:center}
 .plan .pen{position:absolute;top:-22px;right:14px;font-size:30px;transform:rotate(4deg)}
 @media(max-width:900px){.plans{grid-template-columns:1fr;max-width:520px}}
@@ -262,22 +263,25 @@ footer .brand svg{color:var(--paper);width:40px;height:40px}
     <div class="plans">
       <article class="plan pick reveal">
         <span class="pen">most popular</span>
-        <h3>Small business retainer</h3>
-        <div class="price">$250<small> /month</small></div>
-        <p>This package includes a FREE website, annual hosting, and unlimited updates. Hire me to be your personal web designer. (12 month contract required.)</p>
-        <a class="btn" href="#contact" data-plan="Small business retainer">Book appointment</a>
+        <h3>Done for you</h3>
+        <div class="price">$199<small> /month</small></div>
+        <p class="terms">$0 upfront. 12-month minimum.</p>
+        <p>You run the business. I run the website. Custom build, hosting, and unlimited updates: menus, prices, hours, events, seasonal swaps. After 12 months, the site is yours to keep.</p>
+        <a class="btn" href="#contact" data-plan="Done for you plan">Book appointment</a>
       </article>
       <article class="plan reveal">
-        <h3>Small business website</h3>
+        <h3>Own it</h3>
         <div class="price">$750</div>
-        <p>This package includes a custom website build and the first year of hosting for free. Hosting is $50/month after first year.</p>
-        <a class="btn ghost" href="#contact" data-plan="Small business website">Book appointment</a>
+        <p class="terms">Then $29/month.</p>
+        <p>A custom website you own outright. Monthly covers hosting, domain setup, and 2 small edits a month. Same price as Squarespace, except someone else does the work. Extra edits are $40 each.</p>
+        <a class="btn ghost" href="#contact" data-plan="Own it plan">Book appointment</a>
       </article>
       <article class="plan reveal">
-        <h3>Large business package</h3>
+        <h3>Bigger projects</h3>
         <div class="price">Let's talk</div>
-        <p>A multi-page website design, SEO optimization, and free hosting for the first year. Priced to the project, so ask for a quote. (Can be combined with the retainer package.)</p>
-        <a class="btn ghost" href="#contact" data-plan="Large business package">Ask for a quote</a>
+        <p class="terms">Priced to the project.</p>
+        <p>Multi-page sites, SEO, online ordering, booking, or anything with more moving parts. Tell me what you need and I'll send a real number.</p>
+        <a class="btn ghost" href="#contact" data-plan="Bigger project">Ask for a quote</a>
       </article>
     </div>
   </div>
@@ -352,7 +356,7 @@ document.getElementById('grid').innerHTML=SITES.map(s=>`<a class="site reveal${s
 const SVC=['Web Design','Web Development','SEO Optimization','Mobile Friendly Design','E-Commerce Solutions','Website Support','Branding and Graphic Design','Brand Strategy','Retainers','1 on 1 Training'];
 document.getElementById('svc').innerHTML=SVC.map((s,i)=>`<li><small>${String(i+1).padStart(2,'0')}</small>${esc(s)}</li>`).join('');
 
-const T=['Custom, never templated','Mobile first','Hosting included','Unlimited updates on retainer','SEO built in','One person, start to finish','Council Bluffs, Iowa'];
+const T=['Custom, never templated','Mobile first','Hosting included','Unlimited updates','SEO built in','One person, start to finish','Council Bluffs, Iowa'];
 const run=T.map(t=>`<span>${esc(t)}</span>`).join('');document.getElementById('ticker').innerHTML=run+run;
 
 document.querySelectorAll('.head h2').forEach(h2=>h2.insertAdjacentHTML('afterend','<svg class="squig" viewBox="0 0 260 18" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 12C22 2 34 16 54 8s34 8 54 0 34 8 54 0 34 8 54 0 30 6 42 2" fill="none" stroke="#e1251b" stroke-width="3" stroke-linecap="round"/></svg>'));
